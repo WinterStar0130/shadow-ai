@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(f:/Shadow-Ai/.venv/Scripts/python.exe --version)",
+      "Bash(.venv/Scripts/python.exe -m py_compile backend/database.py)",
+      "Bash(.venv/Scripts/python.exe -m py_compile backend/models.py)",
+      "Bash(.venv/Scripts/python.exe -m py_compile backend/schemas.py)",
+      "Bash(.venv/Scripts/python.exe -m py_compile backend/crud.py)",
+      "Bash(.venv/Scripts/python.exe -m py_compile backend/main.py)",
+      "Bash(.venv/Scripts/python.exe -m py_compile backend/routers/upload.py)",
+      "Bash(.venv/Scripts/python.exe -m py_compile backend/routers/ai.py)"
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python -m py_compile backend/database.py)",
+      "Bash(python -m py_compile backend/models.py)",
+      "Bash(python -m py_compile backend/schemas.py)",
+      "Bash(python -m py_compile backend/crud.py)",
+      "Bash(python -m py_compile backend/main.py)"
+    ]
+  }
+}

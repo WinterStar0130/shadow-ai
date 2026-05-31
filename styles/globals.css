@@ -1,0 +1,84 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: light; }
+
+html, body {
+  background: #CC88FF;
+  color: #111827;
+  min-height: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: #d1d5db; }
+::-webkit-scrollbar-thumb { background: #6b7280; border-radius: 9999px; }
+
+button, input, textarea, select { font: inherit; }
+
+@layer components {
+  .card-panel {
+    @apply bg-white rounded-3xl border-2 border-gray-300;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  }
+
+  .btn-brand {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full font-bold text-white
+           bg-purple-600 hover:bg-purple-700 active:bg-purple-800
+           transition-all duration-200 hover:shadow-lg hover:-translate-y-0.5
+           disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:translate-y-0;
+    box-shadow: 0 4px 14px rgba(124, 58, 237, 0.3);
+  }
+  .btn-brand-sm {
+    @apply inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full text-sm font-bold text-white
+           bg-purple-600 hover:bg-purple-700 active:bg-purple-800 transition-all duration-200;
+  }
+
+  .input-field {
+    @apply w-full rounded-2xl border-2 border-gray-400 bg-white px-4 py-3.5
+           text-gray-900 outline-none transition-all duration-200
+           placeholder:text-gray-500
+           focus:border-purple-500 focus:ring-4 focus:ring-purple-100;
+  }
+  .textarea-field {
+    @apply w-full rounded-2xl border-2 border-gray-400 bg-white px-4 py-3.5
+           text-gray-900 outline-none transition-all duration-200 resize-y
+           placeholder:text-gray-500
+           focus:border-purple-500 focus:ring-4 focus:ring-purple-100;
+  }
+
+  .badge-green {
+    @apply inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold
+           bg-green-100 text-green-800 border-2 border-green-500;
+  }
+
+  .loader-dots { @apply flex items-center gap-1; }
+  .loader-dots span {
+    @apply w-2.5 h-2.5 rounded-full bg-purple-600;
+    animation: dotBounce 1.4s ease-in-out infinite both;
+  }
+  .loader-dots span:nth-child(1) { animation-delay: -0.32s; }
+  .loader-dots span:nth-child(2) { animation-delay: -0.16s; }
+  .loader-dots span:nth-child(3) { animation-delay: 0s; }
+}
+
+@keyframes dotBounce {
+  0%, 80%, 100% { transform: scale(0.3); opacity: 0.3; }
+  40% { transform: scale(1); opacity: 1; }
+}
+
+.stat-number {
+  font-feature-settings: "tnum";
+  font-variant-numeric: tabular-nums;
+}
+.page-enter { animation: pageEnter 0.4s ease-out; }
+@keyframes pageEnter {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
