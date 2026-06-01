@@ -75,13 +75,8 @@ def rewrite(
     mode = request.mode or 'standard'
     import re as _re
     _orig_count = len(_re.findall(r'[一-鿿]', text))
-    with open('f:/Shadow-Ai/debug_api.log', 'a', encoding='utf-8') as _f:
-        _f.write(f'[ai.py] text received: {_orig_count} chars, first 60: {text[:60]}\n')
     optimized = humanize(text, preserve_length=True)
     _opt_count = len(_re.findall(r'[一-鿿]', optimized))
-    with open('f:/Shadow-Ai/debug_api.log', 'a', encoding='utf-8') as _f:
-        _f.write(f'[ai.py] optimized: {_opt_count} chars, ratio={_opt_count*100//max(_orig_count,1)}%\n')
-        _f.write(f'[ai.py] optimized last 100: {optimized[-100:]}\n')
 
     # 如果没有报告分析，生成基础分析概览
     if not analysis:
